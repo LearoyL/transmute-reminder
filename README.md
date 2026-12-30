@@ -49,7 +49,7 @@ lua5.1 tests/test.lua
 lua5.1 tests/reload.lua
 ```
 
-To publish a new version, change `## Version` in `TransmuteReminder.toc`, add it to `CHANGELOG.md`, and push a tag such as `v0.3.3`. The release workflow packages it and uploads it to CurseForge. That needs `## X-Curse-Project-ID` in the `.toc` file and a `CF_API_KEY` secret in this repository.
+To publish a new version, change `## Version` in `TransmuteReminder.toc`, add it to `CHANGELOG.md`, and push a tag such as `v0.3.3`. The release workflow packages it and uploads it to CurseForge. That needs a `CF_API_KEY` secret in this repository.
 
 ## License
 
