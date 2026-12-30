@@ -1,0 +1,20 @@
+# Test output
+tests/out/
+
+# Player data (never commit)
+SavedVariables/
+*.bak
+*.old
+
+# Generated / temp
+*.tmp
+*.log
+.release/
+*.zip
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

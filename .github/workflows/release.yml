@@ -1,0 +1,30 @@
+name: Package and release
+
+# Runs only when a version tag is pushed. Nothing happens on ordinary pushes.
+#   v0.3.3          -> CurseForge Release
+#   v0.3.3-beta1    -> CurseForge Beta
+#   v0.3.3-alpha1   -> CurseForge Alpha
+# The BigWigs packager reads X-Curse-Project-ID from TransmuteReminder.toc and
+# the ignore list from .pkgmeta.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # Add this under the repo's Settings > Secrets and variables > Actions.
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package and upload to CurseForge
+        uses: BigWigsMods/packager@v2

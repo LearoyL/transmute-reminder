@@ -1,0 +1,16 @@
+package-as: TransmuteReminder
+
+# Files that stay in the repo but are not shipped in the CurseForge zip.
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - docs
+  - tests
+  - CURSEFORGE_LISTING.md
+  - README.md
+  - CHANGELOG.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

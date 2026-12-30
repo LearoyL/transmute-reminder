@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Transmute Reminder
+## Notes: Shows every transmute and Mooncloth cooldown across your characters and reminds you when it is time to craft.
+## Author: Learoy
+## Version: 0.3.2
+## X-License: MIT
+## SavedVariables: TransmuteReminderDB
+## IconTexture: Interface\AddOns\TransmuteReminder\Media\Icon.tga
+## AddonCompartmentFunc: TransmuteReminder_OnCompartmentClick
+
+Data.lua
+Core.lua
+Themes.lua
+Theme.lua
+UI.lua
+Reminder.lua

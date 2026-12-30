@@ -1,0 +1,52 @@
+# CurseForge listing
+
+## Name
+Transmute Reminder
+
+## Summary
+See every transmute and Mooncloth cooldown across your characters in one window, and get a daily reminder until you craft.
+
+## Class and category
+Addons. Main category: Professions (Alchemy and Tailoring if offered).
+
+## License
+MIT
+
+## Description
+Never leave an Arcanite or Mooncloth cooldown sitting unused. Transmute Reminder shows the cooldowns of all your characters in one window and reminds you every day until the craft is made.
+
+**Features**
+
+- **All your characters in one window:** each craft has a dial that fills as the cooldown runs, with the time left and when it will be ready.
+- **Daily reminder:** a banner and a sound when you log in, once a day until you craft. It waits until you are out of combat and has a one-hour snooze.
+- **Ready alert:** the same banner the moment a cooldown finishes while you are playing.
+- **Materials check:** see whether that character has the materials, as last seen in their bags.
+- **Minimap button** with the number of crafts that are ready.
+- **Five themes:** Midnight Gold, Hearth Gold, Felfire, Moonwell and Parchment. Switch at any time in settings.
+- **Resizable:** drag the corner, or shrink the window to a small strip of dials.
+
+**Crafts it tracks**
+
+- Alchemy: Arcanite Bar, Legionite Bar, the elemental transmutes, Refined Scale of Onyxia, Elemental Fire, Gold Bar and Truesilver Bar.
+- Tailoring: Mooncloth.
+
+Short cooldowns such as Gold Bar start switched off. You can turn them on in settings.
+
+**Getting started**
+
+Log in to each character once and open its Alchemy or Tailoring window. After that, every character shows all the timers. Type `/transmute` or click the minimap button to open the window. `/transmute test` previews the reminder.
+
+Reminders appear while you are in the game. Addons cannot send alerts to your desktop or phone.
+
+**Credits**
+
+Fonts: Marcellus and Barlow Semi Condensed, both under the SIL Open Font License.
+
+## Images
+- Logo: `docs/logo.png` (400x400)
+- `docs/window.png`, `docs/themes.png`, `docs/theme-menu.png`. Caption for each: "Preview drawn from the addon's own layout, outside the game. Names are made up and item icons show as plain colours."
+
+## File
+- Release type: Release
+- Game version: WoW: Forever, interface 16001
+- Changelog: see `CHANGELOG.md`
