@@ -13,19 +13,19 @@ Addons. Main category: Professions (Alchemy and Tailoring if offered).
 MIT
 
 ## Description
-Never leave an Arcanite or Mooncloth cooldown sitting unused. Transmute Reminder shows the cooldowns of all your characters in one window and reminds you every day until the craft is made.
+Never leave a crafting cooldown sitting unused. Transmute Reminder is an addon for WoW: Forever that shows the long profession cooldowns of all your characters in one window, and reminds you every day until you use them. It covers transmutes, Mooncloth, the Salt Shaker and more.
 
 **Features**
 
-- **All your characters in one window:** each craft has a dial that fills as the cooldown runs, with the time left and when it will be ready.
-- **Daily reminder:** a banner and a sound when you log in, once a day until you craft. It waits until you are out of combat and has a one-hour snooze.
+- **All your characters in one window:** each cooldown has a dial that fills as time passes, with the time left and when it will be ready.
+- **Daily reminder:** a banner and a sound when you log in, once a day until you use the cooldown. It waits until you are out of combat and has a one-hour snooze.
 - **Ready alert:** the same banner the moment a cooldown finishes while you are playing.
 - **Materials check:** see whether that character has the materials, as last seen in their bags.
-- **Minimap button** with the number of crafts that are ready.
+- **Minimap button** with the number of cooldowns that are ready.
 - **Five themes:** Midnight Gold, Hearth Gold, Felfire, Moonwell and Parchment. Switch at any time in settings.
 - **Resizable:** drag the corner, or shrink the window to a small strip of dials.
 
-**Crafts it tracks**
+**Cooldowns it tracks**
 
 - Alchemy: Arcanite Bar, Legionite Bar, the elemental transmutes, Refined Scale of Onyxia, Elemental Fire, Gold Bar and Truesilver Bar.
 - Tailoring: Mooncloth.
@@ -34,11 +34,11 @@ Never leave an Arcanite or Mooncloth cooldown sitting unused. Transmute Reminder
 - Blacksmithing: Signet of Expertise.
 - Any character: the Dedicated Study perk.
 
-Short cooldowns such as Gold Bar and the Signet of Expertise start switched off. You can turn them on in settings.
+The Salt Shaker, Snowmaster 9000 and Signet of Expertise appear once a character has the item and the skill to use it. Gold Bar, Truesilver Bar and the Signet of Expertise start switched off. You can choose what to track in settings.
 
 **Getting started**
 
-Log in to each character once and open its Alchemy or Tailoring window. After that, every character shows all the timers. Type `/transmute` or click the minimap button to open the window. `/transmute test` previews the reminder.
+Log in to each character once, and open its Alchemy or Tailoring window if it has one. After that, every character shows all the timers. Type `/transmute` or click the minimap button to open the window. `/transmute test` previews the reminder.
 
 Reminders appear while you are in the game. Addons cannot send alerts to your desktop or phone.
 

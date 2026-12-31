@@ -1,6 +1,6 @@
 # Transmute Reminder
 
-Transmute Reminder is an addon for WoW: Forever. It shows transmute, Mooncloth, Salt Shaker and other profession cooldowns across your characters in one window, and reminds you each day until you have made the craft.
+**Never leave a crafting cooldown sitting unused.** Transmute Reminder is an addon for WoW: Forever that shows the long profession cooldowns of all your characters in one window, and reminds you every day until you use them. It covers transmutes, Mooncloth, the Salt Shaker and more.
 
 ![The window and the reminder banner](docs/window.png)
 
@@ -8,42 +8,49 @@ Transmute Reminder is an addon for WoW: Forever. It shows transmute, Mooncloth, 
 
 ## What it does
 
-- **One window for all your characters.** Each craft has a dial that fills as the cooldown runs, with the time left and the day and hour it will be ready.
-- **Daily reminder.** A banner and a sound when you log in, once a day until you make the craft. It waits until you are out of combat and has a one-hour snooze.
+- **All your characters in one window.** Each cooldown has a dial that fills as time passes, with the time left and the day and hour it will be ready.
+- **Daily reminder.** A banner and a sound when you log in, once a day until you use the cooldown. It waits until you are out of combat and has a one-hour snooze.
 - **Ready alert.** The same banner the moment a cooldown finishes while you are playing.
-- **Materials check.** Each card shows whether that character has the materials, as last seen in their bags.
-- **Minimap button** with the number of crafts that are ready.
+- **Materials check.** See whether that character has the materials, as last seen in their bags.
+- **Minimap button** with the number of cooldowns that are ready.
 - **Five themes:** Midnight Gold, Hearth Gold, Felfire, Moonwell and Parchment.
-- **Resize** by dragging the bottom right corner, or shrink the window to a small strip of dials.
-
-Addons only run while you are in the game, so reminders appear in game and not on your desktop or phone.
+- **Resizable.** Drag the bottom right corner, or shrink the window to a small strip of dials.
 
 ![The five themes](docs/themes.png)
 
-## Crafts it tracks
+## Cooldowns it tracks
 
-- **Alchemy:** Arcanite Bar, Legionite Bar, the elemental transmutes, Refined Scale of Onyxia and Elemental Fire. These share one cooldown, so each character gets one card for them. Gold Bar and Truesilver Bar have their own.
-- **Tailoring:** Mooncloth.
-- **Leatherworking:** Salt Shaker.
-- **Engineering:** Snowmaster 9000.
-- **Blacksmithing:** Signet of Expertise.
-- **Any character:** the Dedicated Study perk.
+| Profession | Cooldown | About how long |
+|---|---|---|
+| Alchemy | Arcanite Bar, Legionite Bar | 47 hours |
+| Alchemy | Elemental transmutes | 23 hours |
+| Alchemy | Refined Scale of Onyxia, Elemental Fire, Gold Bar, Truesilver Bar | 2 hours or less |
+| Tailoring | Mooncloth | 95 hours |
+| Leatherworking | Salt Shaker | 71 hours |
+| Engineering | Snowmaster 9000 | 23 hours |
+| Blacksmithing | Signet of Expertise | 3 hours |
+| Any character | Dedicated Study perk | 23 hours |
 
-Tools such as the Salt Shaker appear once a character owns one and has the skill to use it.
-
-Short cooldowns, such as Gold Bar and the Signet of Expertise, start switched off. You can turn them on in settings.
+- The times are starting values. The addon always follows the time the game reports.
+- Most alchemy transmutes share one cooldown, so each character gets one card for them. Gold Bar and Truesilver Bar have their own.
+- The Salt Shaker, Snowmaster 9000 and Signet of Expertise appear once a character has the item and the skill to use it.
+- Gold Bar, Truesilver Bar and the Signet of Expertise start switched off. You can choose what to track in settings.
 
 ## Install
 
-Copy the files into a folder named `TransmuteReminder` inside the WoW: Forever client's `Interface/AddOns` folder, then start the game.
+1. Install [Transmute Reminder from CurseForge](https://www.curseforge.com/wow/addons/transmute-reminder). To install by hand instead, copy the files into a folder named `TransmuteReminder` inside the WoW: Forever client's `Interface/AddOns` folder.
+2. Start the game and log in to each character once.
+3. Open that character's Alchemy or Tailoring window if they have one. After that, every character shows all the timers.
 
-Log in to each character once and open its Alchemy or Tailoring window. After that, every character shows all the timers.
+Reminders appear while you are in the game. Addons cannot send alerts to your desktop or phone.
 
 ## Commands
 
 - `/transmute` or `/tmr` opens and closes the window.
 - `/transmute test` previews the reminder.
-- `/transmute debug` prints the cooldowns the game reports, for bug reports.
+- `/transmute debug` prints the cooldowns the game reports. Please include this when you report a problem.
+
+Found a bug or missing a cooldown? [Open an issue](https://github.com/LearoyL/transmute-reminder/issues).
 
 ## Development
 
