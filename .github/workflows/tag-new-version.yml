@@ -1,0 +1,42 @@
+name: Tag new version
+
+# Runs on every push to main. When "## Version" in TransmuteReminder.toc has no
+# tag yet, this tags the commit (0.4.0 becomes v0.4.0) and starts release.yml for
+# that tag, which uploads it to CurseForge. Pushes with an old version do nothing.
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: tag-new-version
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Tag the version and start the release
+        run: |
+          version=$(tr -d '\r' < TransmuteReminder.toc | sed -n 's/^## Version: *//p')
+          if ! [[ $version =~ ^[0-9]+(\.[0-9]+)+(-(alpha|beta)[0-9]*)?$ ]]; then
+            echo "::error::Unexpected version '$version' in TransmuteReminder.toc"
+            exit 1
+          fi
+          tag="v$version"
+          if [[ -n $(git ls-remote --tags origin "refs/tags/$tag") ]]; then
+            echo "$tag is already released. Nothing to do."
+            exit 0
+          fi
+          git tag "$tag"
+          git push origin "refs/tags/$tag"
+          # A tag pushed by a workflow does not start other workflows, so start it here.
+          gh workflow run release.yml --ref "$tag"
+          echo "Started the release of $tag."

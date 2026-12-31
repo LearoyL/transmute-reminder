@@ -1,6 +1,7 @@
 name: Package and release
 
-# Runs only when a version tag is pushed. Nothing happens on ordinary pushes.
+# Runs for a version tag. tag-new-version.yml makes the tag when a new version
+# reaches main, and starts this workflow. A tag pushed by hand works too.
 #   v0.3.3          -> CurseForge Release
 #   v0.3.3-beta1    -> CurseForge Beta
 #   v0.3.3-alpha1   -> CurseForge Alpha
@@ -10,12 +11,14 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     env:
       # Add this under the repo's Settings > Secrets and variables > Actions.
