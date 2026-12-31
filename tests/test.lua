@@ -21,7 +21,7 @@ local savedLeft=E(ns,"mooncloth").left
 run(7200); PRINTS={}; EPOCH=EPOCH+NOW-500; NOW=500
 PLAYER,CLASS="Barkbear","DRUID"; KNOWN={[17187]=true,[17566]=true,[11479]=true}; ITEMS={[12359]=1}; CDS={[17187]={400,47*3600},[17566]={400,47*3600}}
 ns=load_addon(); run(30)
-ok(find("Nothing to craft right now. Next is Arcanite Bar on Barkbear"),"next line"); ok(#ns.Entries()==2,"two cards, hourly hidden"); ok(#ns.Entries(true)==3,"three known")
+ok(find("Nothing to do right now. Next is Arcanite Bar on Barkbear"),"next line"); ok(#ns.Entries()==2,"two cards, hourly hidden"); ok(#ns.Entries(true)==3,"three known")
 local m; for _,x in ipairs(ns.Entries()) do if x.group=="mooncloth" then m=x end end; ok(math.abs(m.left-(savedLeft-7230))<5,"cross char timer")
 ns.CyclePick("Player-1-Barkbear","transmute"); ok(E(ns,"transmute").spell==17566,"cycle"); ns.CyclePick("Player-1-Barkbear","transmute"); ok(E(ns,"transmute").spell==17187,"cycle back")
 dump("tests/out/cool.json")

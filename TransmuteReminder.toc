@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Transmute Reminder
-## Notes: Shows every transmute and Mooncloth cooldown across your characters and reminds you when it is time to craft.
+## Notes: Shows transmute, Mooncloth, Salt Shaker and other profession cooldowns across your characters and reminds you when they are ready.
 ## Author: Learoy
-## Version: 0.3.2
+## Version: 0.4.0
 ## X-License: MIT
 ## X-Curse-Project-ID: 1921685
 ## SavedVariables: TransmuteReminderDB

@@ -1,6 +1,6 @@
 # Transmute Reminder
 
-Transmute Reminder is an addon for WoW: Forever. It shows every transmute and Mooncloth cooldown across your characters in one window, and reminds you each day until you have made the craft.
+Transmute Reminder is an addon for WoW: Forever. It shows transmute, Mooncloth, Salt Shaker and other profession cooldowns across your characters in one window, and reminds you each day until you have made the craft.
 
 ![The window and the reminder banner](docs/window.png)
 
@@ -24,8 +24,14 @@ Addons only run while you are in the game, so reminders appear in game and not o
 
 - **Alchemy:** Arcanite Bar, Legionite Bar, the elemental transmutes, Refined Scale of Onyxia and Elemental Fire. These share one cooldown, so each character gets one card for them. Gold Bar and Truesilver Bar have their own.
 - **Tailoring:** Mooncloth.
+- **Leatherworking:** Salt Shaker.
+- **Engineering:** Snowmaster 9000.
+- **Blacksmithing:** Signet of Expertise.
+- **Any character:** the Dedicated Study perk.
 
-Crafts with short cooldowns, such as Gold Bar, start switched off. You can turn them on in settings.
+Tools such as the Salt Shaker appear once a character owns one and has the skill to use it.
+
+Short cooldowns, such as Gold Bar and the Signet of Expertise, start switched off. You can turn them on in settings.
 
 ## Install
 
@@ -47,6 +53,7 @@ Target interface: WoW: Forever `16001`. The tests run outside the game with Lua 
 mkdir -p tests/out
 lua5.1 tests/test.lua
 lua5.1 tests/reload.lua
+lua5.1 tests/tools.lua
 ```
 
 To publish a new version, change `## Version` in `TransmuteReminder.toc`, add it to `CHANGELOG.md`, and push a tag such as `v0.3.3`. The release workflow packages it and uploads it to CurseForge. That needs a `CF_API_KEY` secret in this repository.

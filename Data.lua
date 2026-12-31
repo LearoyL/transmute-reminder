@@ -26,6 +26,15 @@ ns.Crafts = {
 
   -- Tailoring.
   [18560]   = { group = "mooncloth",  order = 1, cd = 95 * H, item = 14342,  name = "Mooncloth",        mats = { { 14256, 2 } }, note = "Craft it at a Moonwell." },
+
+  -- Tools with a cooldown, keyed by the spell they cast. `use` is the item a character has to own, and
+  -- `skill` the profession (skill line, rank) needed to use it.
+  [19566]   = { group = "saltshaker", order = 1,  cd = 71 * H, item = 15846, name = "Salt Shaker",      mats = { { 8150, 1 } }, use = 15846, skill = { 165, 250 }, note = "Makes Refined Deeprock Salt." },
+  [21935]   = { group = "snowmaster", order = 1,  cd = 23 * H, item = 17716, name = "Snowmaster 9000",  mats = { { 159, 1 } },  use = 17716, skill = { 202, 190 } },
+  [11209]   = { group = "signet",     order = 1,  cd = 3 * H,  item = 8703,  name = "Signet of Expertise", mats = {},           use = 8703,  skill = { 164, 185 } },
+
+  -- Legacy perk. `perk` is its place in the Legacy talent tree.
+  [1225469] = { group = "study",      order = 1,  cd = 23 * H, name = "Dedicated Study", mats = {}, perk = { tree = 1187, node = 110284 }, note = "Raises your lowest profession." },
 }
 
 -- Crafts quicker than this start switched off, so an hourly one never nags you.

@@ -17,7 +17,7 @@ local function entryTooltip(owner, e, hint)
   local cc = Theme.ClassColor(e.char.class, true)
   GameTooltip:AddLine(e.char.name, cc[1], cc[2], cc[3])
   if e.ready then
-    GameTooltip:AddLine("Ready to craft", T.ready[1], T.ready[2], T.ready[3])
+    GameTooltip:AddLine("Ready to " .. ns.Verb(e.craft), T.ready[1], T.ready[2], T.ready[3])
   else
     GameTooltip:AddLine(("Ready in %s (%s)"):format(ns.TimeText(e.left), date("%a %H:%M", time() + e.left)), T.time[1], T.time[2], T.time[3])
   end
@@ -162,7 +162,7 @@ local function createCard(i)
     if e.ready then
       if not self.pulse:IsPlaying() then self.pulse:Play() end
       self.time:Put("READY", C.ready)
-      self.sub:Put(e.enough and "craft it now" or "needs materials", e.enough and C.soft or C.short)
+      self.sub:Put(e.enough and ns.Verb(e.craft) .. " it now" or "needs materials", e.enough and C.soft or C.short)
     else
       self.pulse:Stop()
       self.time:Put(ns.TimeText(e.left), C.time)
@@ -314,7 +314,7 @@ local function fillOptions()
   end
   local all = ns.Entries(true)
   table.sort(all, function(a, b) return a.key < b.key end)
-  add(#all > 0 and "Crafts to track" or "No crafts found yet")
+  add(#all > 0 and "Cooldowns to track" or "No cooldowns found yet")
   for _, e in ipairs(all) do
     local on = ns.IsShown(e.char, e.group)
     add(e.craft.name, on, e.char.name, Theme.ClassColor(e.char.class), function() ns.SetShown(e.charKey, e.group, not on) end)

@@ -27,7 +27,7 @@ function M:SetFrameStrata(s) self.strata=s end function M:SetAlpha(a) self.alpha
 function M:GetFrameLevel() return self.level end function M:SetFrameLevel(n) self.level=n end
 function M:SetScript(n,f) self.scripts[n]=f end function M:GetScript(n) return self.scripts[n] end
 function M:GetLeft() return 100/(self.scale or 1) end M.GetTop=function(self) return 500/(self.scale or 1) end M.GetCenter=function() return 0,0 end M.GetEffectiveScale=function(self) return self.scale or 1 end function M:GetScale() return self.scale or 1 end function M:SetScale(x) self.scale=x end function M:GetHeight() return self.h or 140 end
-function M:IsMouseOver() return false end function M:SetRotation(r) self.rot=r end function M:SetClipsChildren() self.clip=true end
+function M:SetTextScale(x) self.tscale=x end function M:GetUnboundedStringWidth() return #(self.text or "")*self.size*.52 end function M:IsMouseOver() return false end function M:SetRotation(r) self.rot=r end function M:SetClipsChildren() self.clip=true end
 local function mk(o) return setmetatable(o,{__index=function(t,k) local v=M[k]; if v==nil and type(k)=="string" and k:match("^[A-Z]") then error("no method "..k,2) end return v end}) end
 function M:CreateTexture(_,l) local o=mk(obj("Texture",self)); o.layer=l; return o end
 function M:CreateMaskTexture() local o=mk(obj("Mask",self)); return o end

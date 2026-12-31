@@ -4,7 +4,7 @@
 Transmute Reminder
 
 ## Summary
-See every transmute and Mooncloth cooldown across your characters in one window, and get a daily reminder until you craft.
+See transmute, Mooncloth, Salt Shaker and other profession cooldowns across your characters in one window, and get a daily reminder until you craft.
 
 ## Class and category
 Addons. Main category: Professions (Alchemy and Tailoring if offered).
@@ -29,8 +29,12 @@ Never leave an Arcanite or Mooncloth cooldown sitting unused. Transmute Reminder
 
 - Alchemy: Arcanite Bar, Legionite Bar, the elemental transmutes, Refined Scale of Onyxia, Elemental Fire, Gold Bar and Truesilver Bar.
 - Tailoring: Mooncloth.
+- Leatherworking: Salt Shaker.
+- Engineering: Snowmaster 9000.
+- Blacksmithing: Signet of Expertise.
+- Any character: the Dedicated Study perk.
 
-Short cooldowns such as Gold Bar start switched off. You can turn them on in settings.
+Short cooldowns such as Gold Bar and the Signet of Expertise start switched off. You can turn them on in settings.
 
 **Getting started**
 

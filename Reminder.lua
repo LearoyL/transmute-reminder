@@ -89,6 +89,12 @@ function ns.NextBanner()
   banner.dial:Set(ns.CraftIcon(e.spell), true, 1)
   banner.kicker:Put(e.enough and item.kicker or "Ready, needs materials")
   banner.name:Put(e.craft.name)
+  -- Shrink a long name to fit beside the snooze button instead of cutting it off.
+  if banner.name.SetTextScale and banner.name.GetUnboundedStringWidth then
+    banner.name:SetTextScale(1)
+    local width = banner.name:GetUnboundedStringWidth()
+    if width > 178 then banner.name:SetTextScale(178 / width) end
+  end
   banner.who:Put(e.char.name, Theme.ClassColor(e.char.class))
   banner:Show()
   banner.spin:Play()
@@ -130,7 +136,7 @@ function ns.CheckReminders()
       if wanted then
         db.reminded[e.key] = day
         cooling[e.key] = nil
-        queue[#queue + 1] = { entry = e, justNow = justNow, kicker = justNow and "Just became ready" or "Ready to craft" }
+        queue[#queue + 1] = { entry = e, justNow = justNow, kicker = justNow and "Just became ready" or "Ready to " .. ns.Verb(e.craft) }
         ns.Print(("%s is ready on %s%s."):format(e.craft.name, e.char.name, e.enough and "" or ", but it needs materials"))
       end
     end
@@ -143,7 +149,7 @@ local function tellNext()
   local db, first = ns.DB(), ns.Entries()[1]
   if not first or first.ready or not db.settings.daily or db.toldNext == today() then return end
   db.toldNext = today()
-  ns.Print(("Nothing to craft right now. Next is %s on %s in %s."):format(first.craft.name, first.char.name, ns.TimeText(first.left)))
+  ns.Print(("Nothing to do right now. Next is %s on %s in %s."):format(first.craft.name, first.char.name, ns.TimeText(first.left)))
 end
 
 -- Starts after the login scans, so a cooldown that is still loading isn't announced as ready.
@@ -168,14 +174,14 @@ SlashCmdList.TRANSMUTEREMINDER = function(msg)
   msg = (msg or ""):lower():match("^%s*(.-)%s*$")
   if msg == "test" then
     local e = ns.Entries()[1]
-    if not e then return ns.Print("Nothing is tracked yet. Open your Alchemy or Tailoring window once.") end
+    if not e then return ns.Print("Nothing is tracked yet. Open your Alchemy or Tailoring window once, or carry your Salt Shaker.") end
     queue[#queue + 1] = { entry = e, test = true, kicker = "Test reminder" }
     ns.NextBanner()
   elseif msg == "debug" then
     ns.Scan()
     for spell, craft in pairs(ns.Crafts) do
       if ns.DB().chars[ns.MyKey()].known[spell] then
-        local left, total = ns.ReadSpellCooldown(spell)
+        local left, total = ns.ReadCooldown(spell)
         ns.Print(("%s (%d): game says %s of %s"):format(craft.name, spell, left and ns.TimeText(left) or "nothing", total and ns.TimeText(total) or "-"))
       end
     end

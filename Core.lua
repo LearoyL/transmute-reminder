@@ -93,13 +93,69 @@ local function spellKnown(spell)
   return false
 end
 
+-- True or false when the game gives the skill rank, nil when it can't be read.
+local function hasSkill(line, rank)
+  if not (C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID) then return nil end
+  local ok, info = pcall(C_SkillInfo.GetSkillLineInfoByID, line)
+  if not ok then return nil end
+  return (type(info) == "table" and number(info.rank) or 0) >= rank
+end
+
+local itemCount -- defined with the bag code below
+
+local function ownsTool(craft)
+  local skilled = hasSkill(craft.skill[1], craft.skill[2])
+  if skilled == false then return false end
+  if (itemCount(craft.use) or 0) > 0 then return true end
+  -- Toys leave the bags and belong to the whole account, so only count them for someone with the skill.
+  if skilled and PlayerHasToy then
+    local ok, has = pcall(PlayerHasToy, craft.use)
+    return ok and readable(has) and has or false
+  end
+  return false
+end
+
+local function hasPerk(perk)
+  if not (C_Traits and C_Traits.GetConfigIDByTreeID and C_Traits.GetNodeInfo) then return false end
+  local ok, config = pcall(C_Traits.GetConfigIDByTreeID, perk.tree)
+  if not ok or not number(config) or config == 0 then return false end
+  local ok2, node = pcall(C_Traits.GetNodeInfo, config, perk.node)
+  local ranks = ok2 and type(node) == "table" and node.entryIDsWithCommittedRanks
+  return type(ranks) == "table" and next(ranks) ~= nil
+end
+
+local function has(spell)
+  local craft = Crafts[spell]
+  if craft.use then return ownsTool(craft) end
+  return spellKnown(spell) or craft.perk ~= nil and hasPerk(craft.perk)
+end
+
 -- Cooldowns -------------------------------------------------------------------
 -- The game clock used for cooldowns wraps at 2^32 ms, which puts the start of a long cooldown in the
 -- future after a restart. Step it back when that happens.
 local CLOCK_WRAP = 2 ^ 32 / 1000
 
 -- Returns remaining, total; 0 when ready; nil when there is nothing to learn from the answer.
-function ns.ReadSpellCooldown(spell)
+local function remainingFrom(start, duration)
+  if not start or not duration then return nil end
+  if duration == 0 then return 0 end
+  if duration <= 60 then return nil end -- the global cooldown, or a trinket that was just equipped
+  local now = GetTime()
+  if start > now + 1 then start = start - CLOCK_WRAP end
+  local remaining = start + duration - now
+  if remaining <= 0 or remaining > duration + 1 then return nil end
+  return remaining, duration
+end
+
+local function readItemCooldown(item)
+  local fn = C_Item and C_Item.GetItemCooldown or C_Container and C_Container.GetItemCooldown
+  if not fn then return nil end
+  local ok, start, duration = pcall(fn, item)
+  if not ok then return nil end
+  return remainingFrom(number(start), number(duration))
+end
+
+local function readSpellCooldown(spell)
   local start, duration
   if C_Spell and C_Spell.GetSpellCooldown then
     local ok, info = pcall(C_Spell.GetSpellCooldown, spell)
@@ -110,13 +166,17 @@ function ns.ReadSpellCooldown(spell)
     if not ok then return nil end
     start, duration = number(s), number(d)
   end
-  if not start or not duration then return nil end
-  if duration == 0 then return 0 end
-  if duration <= 60 then return nil end -- only the global cooldown
-  local now = GetTime()
-  if start > now + 1 then start = start - CLOCK_WRAP end
-  local remaining = start + duration - now
-  if remaining <= 0 or remaining > duration + 1 then return nil end
+  return remainingFrom(start, duration)
+end
+
+-- A tool's timer can sit on the item or on the spell it casts, so take whichever is running.
+function ns.ReadCooldown(spell)
+  local remaining, duration = readSpellCooldown(spell)
+  local item = Crafts[spell].use
+  if item and not (remaining and remaining > 0) then
+    local left, total = readItemCooldown(item)
+    if left then return left, total end
+  end
   return remaining, duration
 end
 
@@ -139,7 +199,7 @@ local function scanCooldowns()
     local best, total
     for _, spell in ipairs(spells) do
       if me.known[spell] then
-        local remaining, duration = ns.ReadSpellCooldown(spell)
+        local remaining, duration = ns.ReadCooldown(spell)
         if remaining and remaining > 0 then
           if not best or remaining > best then best, total = remaining, duration end
         end
@@ -153,7 +213,7 @@ local function scanCooldowns()
 end
 
 -- Bags ------------------------------------------------------------------------
-local function itemCount(item)
+function itemCount(item)
   local fn = C_Item and C_Item.GetItemCount or GetItemCount
   if not fn then return nil end
   local ok, n = pcall(fn, item, true) -- true: include the bank, as last seen
@@ -176,7 +236,13 @@ function ns.Scan()
   if not me or not loaded then return end
   local moved = false
   for spell in pairs(Crafts) do
-    if not me.known[spell] and spellKnown(spell) then moved = learn(spell) or moved end
+    if not me.known[spell] then
+      if has(spell) then moved = learn(spell) or moved end
+    elseif Crafts[spell].use and not has(spell) then
+      -- The tool was sold or stored. Keep its card while the timer runs.
+      local cd = me.cds[Crafts[spell].group]
+      if not cd or cd.expires <= GetServerTime() then me.known[spell] = nil; moved = true end
+    end
   end
   moved = scanCooldowns() or moved
   moved = scanItems() or moved
@@ -234,8 +300,9 @@ local function scanWindow()
   end
   if not found and GetNumTradeSkills and GetTradeSkillInfo then
     local byName = {}
-    for spell in pairs(Crafts) do
-      local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell)
+    for spell, craft in pairs(Crafts) do
+      -- Tools share their name with the recipe that makes them, which is not what is tracked.
+      local name = not craft.use and not craft.perk and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell)
       if name then byName[name] = spell end
     end
     for i = 1, GetNumTradeSkills() or 0 do
@@ -261,9 +328,13 @@ function ns.CraftName(spell)
 end
 
 function ns.CraftIcon(spell)
-  local icon = C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(Crafts[spell].item)
+  local item = Crafts[spell].item
+  local icon = item and C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(item)
   return icon or (C_Spell and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(spell)) or 134400
 end
+
+-- Tools and perks are used, everything else is crafted.
+function ns.Verb(craft) return (craft.use or craft.perk) and "use" or "craft" end
 
 function ns.KnownIn(char, group)
   local list = {}
@@ -361,6 +432,7 @@ end
 function handlers.SPELL_UPDATE_COOLDOWN() scanSoon(2) end
 function handlers.PLAYER_REGEN_ENABLED() scanSoon(1) end
 function handlers.BAG_UPDATE_DELAYED() scanSoon(1) end
+function handlers.BAG_UPDATE_COOLDOWN() scanSoon(1) end
 function handlers.SPELLS_CHANGED() scanSoon(2) end
 function handlers.TRADE_SKILL_SHOW() C_Timer.After(0.5, scanWindow) end
 

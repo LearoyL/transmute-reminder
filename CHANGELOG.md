@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Tracks the Salt Shaker, for characters with Leatherworking 250 who carry one.
+- Tracks the Snowmaster 9000 (Engineering 190) and the Dedicated Study perk.
+- Tracks the Signet of Expertise (Blacksmithing 185). It has a 3 hour cooldown, so it starts switched off in settings.
+
 ## 0.3.2
 
 - Fixed a false "ready" reminder after every `/reload`. Saved timers now only end at their real finish time.
